@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <title>DuckDuck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00ff88;
+      --green-dim: #00ff8844;
+      --cyan: #00d4ff;
+      --pink: #ff2d78;
+      --bg: #060810;
+      --bg2: #0c1020;
+      --bg3: #111827;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --card: #0f172a;
+      --border: #1e293b;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'Syne',sans-serif; overflow-x:hidden; }
+
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.2rem 3rem;
+      background:rgba(6,8,16,0.85); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo { font-family:'JetBrains Mono',monospace; font-size:1.1rem; font-weight:700; color:var(--green); text-decoration:none; }
+    .nav-logo span { color:var(--text); }
+    .nav-links { display:flex; gap:0.5rem; list-style:none; }
+    .nav-links a { font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted); text-decoration:none; padding:0.5rem 1rem; border-radius:4px; border:1px solid transparent; transition:all 0.2s; text-transform:uppercase; letter-spacing:0.05em; }
+    .nav-links a:hover { color:var(--green); border-color:var(--green-dim); background:rgba(0,255,136,0.05); }
+
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      padding:8rem 3rem 5rem; position:relative; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,255,136,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 80% at 10% 20%, rgba(0,212,255,0.04) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position:absolute; inset:0;
+      background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+    .hero-content { position:relative; max-width:680px; }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+      color:var(--green); background:rgba(0,255,136,0.08);
+      border:1px solid rgba(0,255,136,0.2); padding:0.4rem 0.9rem;
+      border-radius:100px; margin-bottom:2rem; letter-spacing:0.08em;
+    }
+    .hero-badge::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+    .hero h1 { font-size:clamp(3.5rem,8vw,6.5rem); font-weight:800; line-height:0.95; letter-spacing:-0.04em; margin-bottom:1.5rem; }
+    .hero h1 .accent { color:var(--green); }
+    .hero-sub { font-size:1.05rem; color:var(--muted); max-width:480px; line-height:1.7; margin-bottom:2.5rem; }
+    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    .btn-primary { display:inline-flex; align-items:center; gap:0.5rem; background:var(--green); color:#000; font-weight:700; font-size:0.88rem; padding:0.85rem 1.8rem; border-radius:6px; text-decoration:none; transition:all 0.2s; }
+    .btn-primary:hover { background:#33ffaa; transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,255,136,0.35); }
+    .btn-ghost { display:inline-flex; align-items:center; gap:0.5rem; background:transparent; color:var(--text); font-weight:600; font-size:0.88rem; padding:0.85rem 1.8rem; border-radius:6px; text-decoration:none; border:1px solid var(--border); transition:all 0.2s; }
+    .btn-ghost:hover { border-color:var(--muted); background:var(--bg2); }
+
+    .hero-terminal {
+      position:absolute; right:3rem; top:50%; transform:translateY(-50%);
+      width:370px; background:var(--card); border:1px solid var(--border);
+      border-radius:12px; overflow:hidden;
+      box-shadow:0 25px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,136,0.05);
+    }
+    .terminal-bar { display:flex; align-items:center; gap:0.5rem; padding:0.8rem 1rem; background:var(--bg3); border-bottom:1px solid var(--border); }
+    .dot { width:10px; height:10px; border-radius:50%; }
+    .dot.r{background:#ff5f57} .dot.y{background:#febc2e} .dot.g{background:#28c840}
+    .terminal-title { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--muted); margin:0 auto; }
+    .terminal-body { padding:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.9; }
+    .t-line { display:flex; gap:0.5rem; }
+    .t-prompt { color:var(--green); }
+    .t-out { color:var(--muted); padding-left:1rem; }
+    .t-out.hi { color:var(--cyan); }
+    .t-cursor { display:inline-block; width:8px; height:1em; background:var(--green); animation:blink 1s step-end infinite; vertical-align:text-bottom; }
+    @keyframes blink { 50%{opacity:0} }
+
+    .stats-bar {
+      background:var(--bg3); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      padding:3rem; display:flex; justify-content:space-around; flex-wrap:wrap; gap:2rem;
+    }
+    .stat { text-align:center; }
+    .stat-num { font-size:2.5rem; font-weight:800; color:var(--green); font-family:'JetBrains Mono',monospace; letter-spacing:-0.04em; }
+    .stat-label { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem; }
+
+    section { padding:6rem 3rem; }
+    .section-label { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--green); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1rem; }
+    .section-title { font-size:clamp(2rem,4vw,3rem); font-weight:800; letter-spacing:-0.03em; margin-bottom:1rem; }
+    .section-sub { color:var(--muted); font-size:0.95rem; max-width:480px; line-height:1.7; }
+
+    .cards-section { background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .cards-header { margin-bottom:3rem; }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; }
+
+    .card {
+      background:var(--card); border:1px solid var(--border); border-radius:12px;
+      padding:2rem; text-decoration:none; color:inherit; transition:all 0.3s;
+      position:relative; overflow:hidden; display:block;
+    }
+    .card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity:0; transition:opacity 0.3s;
+    }
+    .card:hover { border-color:rgba(255,255,255,0.12); transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+    .card:hover::before { opacity:1; }
+    .card:nth-child(1){--accent:var(--green)} .card:nth-child(2){--accent:var(--cyan)} .card:nth-child(3){--accent:var(--pink)}
+    .card-icon { font-size:2rem; margin-bottom:1.2rem; display:block; }
+    .card-title { font-size:1.2rem; font-weight:700; margin-bottom:0.6rem; letter-spacing:-0.02em; }
+    .card-desc { font-size:0.88rem; color:var(--muted); line-height:1.6; margin-bottom:1.5rem; }
+    .card-link { font-family:'JetBrains Mono',monospace; font-size:0.76rem; color:var(--green); }
+
+    .split-section { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .split-img { border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:0 30px 80px rgba(0,0,0,0.5); }
+    .split-img img { width:100%; display:block; filter:brightness(0.9) contrast(1.05); }
+
+    footer { padding:2.5rem 3rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-logo { font-family:'JetBrains Mono',monospace; font-size:1rem; font-weight:700; color:var(--green); }
+    .footer-copy { font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted); }
+
+    .fade-up { opacity:0; transform:translateY(30px); animation:fadeUp 0.8s ease forwards; }
+    @keyframes fadeUp { to{opacity:1;transform:translateY(0)} }
+    .d1{animation-delay:0.05s} .d2{animation-delay:0.2s} .d3{animation-delay:0.35s} .d4{animation-delay:0.5s}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}
+      .hero{padding:7rem 1.5rem 4rem}
+      .hero-terminal{display:none}
+      section{padding:4rem 1.5rem}
+      .split-section{grid-template-columns:1fr;gap:2.5rem}
+      .stats-bar{padding:2rem 1.5rem}
+      footer{padding:2rem 1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="Home.html">DUCK<span>_DUCK</span></a>
+  <ul class="nav-links">
+    <li><a href="Termux.html">Termux</a></li>
+    <li><a href="Mods.html">Mods</a></li>
+    <li><a href="Disney.html">Disney+</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up d1">ONLINE · ACTUALIZADO</div>
+    <h1 class="fade-up d2">DUCK<br><span class="accent">DUCK</span></h1>
+    <p class="hero-sub fade-up d3">El sitio de lo que necesitas. Accesos premium, apps, mods, códigos de Termux y mucho más — actualizado cada semana.</p>
+    <div class="hero-actions fade-up d4">
+      <a href="Termux.html" class="btn-primary">▶ Explorar Termux</a>
+      <a href="Mods.html" class="btn-ghost">Ver Mods →</a>
+    </div>
+  </div>
+
+  <div class="hero-terminal fade-up d4">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">duck@termux ~ bash</span>
+    </div>
+    <div class="terminal-body">
+      <div class="t-line"><span class="t-prompt">$</span>&nbsp;pkg update && pkg upgrade</div>
+      <div class="t-out">Fetching packages...</div>
+      <div class="t-out hi">✓ All packages up to date</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span>&nbsp;pkg install git python</div>
+      <div class="t-out hi">✓ git installed successfully</div>
+      <div class="t-out hi">✓ python installed successfully</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span>&nbsp;bash tool-x.sh</div>
+      <div class="t-out">Loading 370+ tools...</div>
+      <div class="t-out hi">✓ Tool-X ready</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span>&nbsp;<span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">370+</div><div class="stat-label">Herramientas</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratis</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Actualizado</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Recursos</div></div>
+</div>
+
+<section class="cards-section">
+  <div class="cards-header">
+    <div class="section-label">// Categorías</div>
+    <h2 class="section-title">Todo lo que necesitas</h2>
+    <p class="section-sub">Recursos curados y actualizados semanalmente.</p>
+  </div>
+  <div class="cards-grid">
+    <a class="card" href="Termux.html">
+      <span class="card-icon">⌨️</span>
+      <div class="card-title">Termux</div>
+      <p class="card-desc">Códigos, scripts y herramientas para tu emulador de terminal Android. Convierte tu smartphone en una máquina.</p>
+      <div class="card-link">Ver comandos →</div>
+    </a>
+    <a class="card" href="Mods.html">
+      <span class="card-icon">⚙️</span>
+      <div class="card-title">Mods</div>
+      <p class="card-desc">Las versiones modificadas más recientes de tus apps favoritas. Actualizadas y verificadas.</p>
+      <div class="card-link">Ver mods →</div>
+    </a>
+    <a class="card" href="Disney.html">
+      <span class="card-icon">🎬</span>
+      <div class="card-title">Disney+</div>
+      <p class="card-desc">Cuentas compartidas gratuitas. Accede al catálogo completo de Disney, Marvel y Star Wars.</p>
+      <div class="card-link">Ver cuentas →</div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="split-section">
+    <div class="split-img">
+      <img src="images/htop_framed.png" alt="Termux">
+    </div>
+    <div>
+      <div class="section-label">// Termux</div>
+      <h2 class="section-title">Terminal en<br>tu bolsillo</h2>
+      <p class="section-sub">Termux es un emulador de terminal para Android que funciona sin root. Accede a un entorno Linux completo con gestor de paquetes APT.</p>
+      <br>
+      <p class="section-sub">Con Tool-X puedes instalar más de 370 herramientas directamente en tu smartphone.</p>
+      <br><br>
+      <a href="Termux.html" class="btn-primary">Explorar Termux →</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="split-section">
+    <div>
+      <div class="section-label">// Mods</div>
+      <h2 class="section-title">Apps sin<br>límites</h2>
+      <p class="section-sub">Descarga las versiones modificadas más recientes. Funciones premium desbloqueadas, sin anuncios, actualizadas constantemente.</p>
+      <br><br>
+      <a href="Mods.html" class="btn-ghost">Ver todos los mods →</a>
+    </div>
+    <div class="split-img">
+      <img src="images/hello_framed.png" alt="Mods">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DUCK_DUCK</div>
+  <div class="footer-copy">© 2024 DuckDuck · Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>

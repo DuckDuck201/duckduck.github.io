@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <title>Mods · DuckDuck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#00ff88;--green-dim:#00ff8844;--cyan:#00d4ff;--pink:#ff2d78;--yellow:#fbbf24;--bg:#060810;--bg2:#0c1020;--bg3:#111827;--text:#e2e8f0;--muted:#64748b;--card:#0f172a;--border:#1e293b;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--green);text-decoration:none;}
+    .nav-logo span{color:var(--text);}
+    .nav-links{display:flex;gap:0.5rem;list-style:none;}
+    .nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted);text-decoration:none;padding:0.5rem 1rem;border-radius:4px;border:1px solid transparent;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em;}
+    .nav-links a:hover,.nav-links a.active{color:var(--green);border-color:var(--green-dim);background:rgba(0,255,136,0.05);}
+
+    /* HERO */
+    .page-hero{padding:10rem 3rem 6rem;position:relative;border-bottom:1px solid var(--border);overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 40%, rgba(251,191,36,0.05) 0%, transparent 65%);}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.013) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.013) 1px,transparent 1px);background-size:60px 60px;}
+    .hero-inner{position:relative;max-width:1200px;margin:0 auto;text-align:center;}
+    .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:0.08em;}
+    .breadcrumb a{color:var(--muted);text-decoration:none;}
+    .breadcrumb span{color:var(--yellow);}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--yellow);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);padding:0.4rem 0.9rem;border-radius:100px;margin-bottom:1.5rem;letter-spacing:0.08em;}
+    .hero-badge::before{content:'';width:6px;height:6px;background:var(--yellow);border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+    .page-hero h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin-bottom:1.2rem;}
+    .page-hero h1 .accent{color:var(--yellow);}
+    .page-hero p{font-size:1rem;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 2.5rem;}
+
+    /* COMING SOON BAND */
+    .coming-soon{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 3rem;text-align:center;}
+    .cs-inner{max-width:500px;margin:0 auto;}
+    .cs-icon{font-size:3.5rem;margin-bottom:1.5rem;display:block;}
+    .cs-title{font-size:1.6rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+    .cs-sub{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:2rem;}
+    .cs-bar{background:var(--border);border-radius:100px;height:6px;overflow:hidden;margin-bottom:0.6rem;}
+    .cs-fill{height:100%;width:72%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:100px;animation:fill 2s ease forwards;}
+    @keyframes fill{from{width:0}to{width:72%}}
+    .cs-pct{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--yellow);}
+
+    /* CATEGORIES PREVIEW */
+    .preview-section{padding:5rem 3rem;max-width:1200px;margin:0 auto;}
+    .section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--yellow);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.8rem;}
+    .section-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+    .section-sub{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:3rem;max-width:480px;}
+
+    .cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;}
+    .cat-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem 1rem;text-align:center;transition:all 0.25s;cursor:default;}
+    .cat-chip:hover{border-color:rgba(251,191,36,0.3);transform:translateY(-3px);}
+    .cat-chip .ci{font-size:1.8rem;margin-bottom:0.6rem;}
+    .cat-chip .cn{font-size:0.85rem;font-weight:700;}
+    .cat-chip .cc{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--muted);margin-top:0.2rem;}
+
+    /* WHAT TO EXPECT */
+    .expect-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border);}
+    .expect-inner{max-width:1200px;margin:0 auto;}
+    .expect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+    .expect-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;position:relative;overflow:hidden;}
+    .expect-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);}
+    .ec-icon{font-size:1.5rem;margin-bottom:0.8rem;}
+    .ec-title{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+    .ec-text{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+
+    /* NOTIFY */
+    .notify-section{padding:5rem 3rem;text-align:center;border-top:1px solid var(--border);}
+    .notify-section h2{font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+    .notify-section p{color:var(--muted);font-size:0.95rem;margin-bottom:2rem;}
+    .notify-input{display:inline-flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:420px;width:100%;}
+    .notify-input input{background:var(--card);border:none;padding:0.85rem 1.2rem;color:var(--text);font-family:'Syne',sans-serif;font-size:0.9rem;flex:1;outline:none;}
+    .notify-input input::placeholder{color:var(--muted);}
+    .notify-input button{background:var(--yellow);color:#000;border:none;padding:0.85rem 1.4rem;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:'Syne',sans-serif;transition:background 0.2s;}
+    .notify-input button:hover{background:#fcd34d;}
+
+    footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+    .footer-logo{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--green);}
+    .footer-copy{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+
+    .fade-up{opacity:0;transform:translateY(24px);animation:fu 0.7s ease forwards;}
+    @keyframes fu{to{opacity:1;transform:translateY(0)}}
+    .d1{animation-delay:0.1s}.d2{animation-delay:0.22s}.d3{animation-delay:0.34s}
+
+    @media(max-width:900px){nav{padding:1rem 1.5rem;}.page-hero{padding:8rem 1.5rem 4rem;}.preview-section,.expect-section,.notify-section,.coming-soon{padding:4rem 1.5rem;}footer{padding:2rem 1.5rem;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="Home.html">DUCK<span>_DUCK</span></a>
+  <ul class="nav-links">
+    <li><a href="Termux.html">Termux</a></li>
+    <li><a href="Mods.html" class="active">Mods</a></li>
+    <li><a href="Disney.html">Disney+</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb fade-up"><a href="Home.html">Home</a> / <span>Mods</span></div>
+    <div class="hero-badge fade-up d1">EN CONSTRUCCIÓN</div>
+    <h1 class="fade-up d2">Apps sin<br><span class="accent">límites</span></h1>
+    <p class="fade-up d3">Las versiones modificadas de tus apps favoritas. Premium desbloqueado, sin anuncios, siempre actualizadas. Próximamente.</p>
+  </div>
+</section>
+
+<div class="coming-soon">
+  <div class="cs-inner">
+    <span class="cs-icon">⚙️</span>
+    <div class="cs-title">Sección en mantenimiento</div>
+    <p class="cs-sub">Estamos preparando el catálogo de mods. Mientras tanto, explora las otras secciones del sitio.</p>
+    <div class="cs-bar"><div class="cs-fill"></div></div>
+    <div class="cs-pct">72% completado</div>
+  </div>
+</div>
+
+<div class="preview-section">
+  <div class="section-label">// Próximamente</div>
+  <h2 class="section-title">¿Qué vendrá?</h2>
+  <p class="section-sub">Categorías de mods que estarán disponibles cuando lancemos.</p>
+
+  <div class="cats-grid">
+    <div class="cat-chip"><div class="ci">🎵</div><div class="cn">Música</div><div class="cc">Spotify, YT Music</div></div>
+    <div class="cat-chip"><div class="ci">📺</div><div class="cn">Streaming</div><div class="cc">Netflix, Prime</div></div>
+    <div class="cat-chip"><div class="ci">🎮</div><div class="cn">Juegos</div><div class="cc">MOBAs, RPGs</div></div>
+    <div class="cat-chip"><div class="ci">📱</div><div class="cn">Redes</div><div class="cc">Instagram, TikTok</div></div>
+    <div class="cat-chip"><div class="ci">🛠️</div><div class="cn">Utilidades</div><div class="cc">VPNs, limpiadores</div></div>
+    <div class="cat-chip"><div class="ci">📚</div><div class="cn">Educación</div><div class="cc">Duolingo, Udemy</div></div>
+    <div class="cat-chip"><div class="ci">💬</div><div class="cn">Mensajería</div><div class="cc">WhatsApp Plus</div></div>
+    <div class="cat-chip"><div class="ci">🎨</div><div class="cn">Diseño</div><div class="cc">Canva, Adobe</div></div>
+  </div>
+</div>
+
+<section class="expect-section">
+  <div class="expect-inner">
+    <div class="section-label">// Garantías</div>
+    <h2 class="section-title">Lo que puedes esperar</h2>
+    <div class="expect-grid">
+      <div class="expect-card">
+        <div class="ec-icon">✅</div>
+        <div class="ec-title">Verificados</div>
+        <p class="ec-text">Cada mod es probado antes de publicarse. Sin virus, sin adware oculto.</p>
+      </div>
+      <div class="expect-card">
+        <div class="ec-icon">🔄</div>
+        <div class="ec-title">Actualizados</div>
+        <p class="ec-text">Seguimos las versiones originales. Si la app se actualiza, el mod también.</p>
+      </div>
+      <div class="expect-card">
+        <div class="ec-icon">🆓</div>
+        <div class="ec-title">Siempre gratis</div>
+        <p class="ec-text">Todo el catálogo es gratuito. Sin suscripciones ni pagos ocultos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notify-section">
+  <h2>¿Te avisamos cuando esté listo?</h2>
+  <p>Déjanos tu correo y te notificamos en el lanzamiento.</p>
+  <div class="notify-input">
+    <input type="email" placeholder="tu@correo.com">
+    <button onclick="this.textContent='✓ Listo'">Avisar</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DUCK_DUCK</div>
+  <div class="footer-copy">© 2024 DuckDuck · Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>

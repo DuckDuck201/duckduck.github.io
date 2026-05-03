@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <title>Termux · DuckDuck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#00ff88;--green-dim:#00ff8844;--cyan:#00d4ff;--pink:#ff2d78;--bg:#060810;--bg2:#0c1020;--bg3:#111827;--text:#e2e8f0;--muted:#64748b;--card:#0f172a;--border:#1e293b;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--green);text-decoration:none;}
+    .nav-logo span{color:var(--text);}
+    .nav-links{display:flex;gap:0.5rem;list-style:none;}
+    .nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted);text-decoration:none;padding:0.5rem 1rem;border-radius:4px;border:1px solid transparent;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em;}
+    .nav-links a:hover,.nav-links a.active{color:var(--green);border-color:var(--green-dim);background:rgba(0,255,136,0.05);}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--green);color:#000;font-weight:700;font-size:0.88rem;padding:0.85rem 1.8rem;border-radius:6px;text-decoration:none;transition:all 0.2s;}
+    .btn-primary:hover{background:#33ffaa;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,255,136,0.35);}
+    footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+    .footer-logo{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--green);}
+    .footer-copy{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+
+    /* PAGE HERO */
+    .page-hero{
+      padding:10rem 3rem 5rem;
+      position:relative;
+      background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(0,255,136,0.07) 0%, transparent 60%);
+      border-bottom:1px solid var(--border);
+    }
+    .page-hero-grid{
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+    .page-hero-inner{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+    .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:0.08em;}
+    .breadcrumb a{color:var(--muted);text-decoration:none;}
+    .breadcrumb span{color:var(--green);}
+    .page-hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:1.2rem;}
+    .page-hero h1 .accent{color:var(--green);}
+    .page-hero p{font-size:1rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;}
+    .hero-img-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+    .hero-img-wrap img{width:100%;display:block;filter:brightness(0.9);}
+
+    /* WHAT IS */
+    .info-band{
+      padding:4rem 3rem;background:var(--bg2);
+      border-bottom:1px solid var(--border);
+    }
+    .info-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+    .info-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;transition:border-color 0.2s;}
+    .info-card:hover{border-color:rgba(0,255,136,0.3);}
+    .info-icon{font-size:1.5rem;margin-bottom:0.8rem;}
+    .info-title{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+    .info-text{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+
+    /* COMMANDS */
+    .commands-section{padding:5rem 3rem;max-width:1200px;margin:0 auto;}
+    .section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--green);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.8rem;}
+    .section-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+    .section-sub{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:3rem;max-width:500px;}
+
+    .cmd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;}
+    .cmd-block{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+    .cmd-header{padding:0.8rem 1.2rem;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+    .cmd-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--green);letter-spacing:0.05em;}
+    .cmd-body{padding:1.2rem;font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:2;}
+    .cmd{color:var(--text);display:flex;gap:0.8rem;align-items:baseline;}
+    .cmd .p{color:var(--green);}
+    .cmd .c{color:#a78bfa;}
+    .cmd .arg{color:var(--cyan);}
+    .cmd-comment{color:var(--muted);font-size:0.72rem;padding-left:1.2rem;}
+
+    /* GALLERY */
+    .gallery-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border);}
+    .gallery-inner{max-width:1200px;margin:0 auto;}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:3rem;}
+    .gallery-item{border-radius:10px;overflow:hidden;border:1px solid var(--border);aspect-ratio:1;cursor:pointer;transition:all 0.3s;position:relative;}
+    .gallery-item:hover{border-color:rgba(0,255,136,0.3);transform:scale(1.02);}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(0.8) saturate(0.9);}
+    .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(0,255,136,0.1));}
+
+    /* DOWNLOAD */
+    .download-band{padding:4rem 3rem;text-align:center;border-top:1px solid var(--border);}
+    .download-band h2{font-size:2rem;font-weight:800;margin-bottom:1rem;letter-spacing:-0.03em;}
+    .download-band p{color:var(--muted);font-size:0.95rem;margin-bottom:2rem;}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem;}
+      .page-hero{padding:8rem 1.5rem 4rem;}
+      .page-hero-inner{grid-template-columns:1fr;gap:2.5rem;}
+      .commands-section,.gallery-section,.download-band,.info-band{padding:4rem 1.5rem;}
+      footer{padding:2rem 1.5rem;}
+    }
+    .fade-up{opacity:0;transform:translateY(24px);animation:fu 0.7s ease forwards;}
+    @keyframes fu{to{opacity:1;transform:translateY(0)}}
+    .d1{animation-delay:0.1s}.d2{animation-delay:0.22s}.d3{animation-delay:0.34s}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="Home.html">DUCK<span>_DUCK</span></a>
+  <ul class="nav-links">
+    <li><a href="Termux.html" class="active">Termux</a></li>
+    <li><a href="Mods.html">Mods</a></li>
+    <li><a href="Disney.html">Disney+</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div>
+      <div class="breadcrumb fade-up"><a href="Home.html">Home</a> / <span>Termux</span></div>
+      <h1 class="fade-up d1"><span class="accent">Code</span><br>Termux</h1>
+      <p class="fade-up d2">Emulador de terminal Android y entorno Linux. Funciona sin root. Paquetes adicionales disponibles con el gestor APT.</p>
+      <a href="https://play.google.com/store/apps/details?id=com.termux" target="_blank" class="btn-primary fade-up d3">↓ Descargar Termux</a>
+    </div>
+    <div class="hero-img-wrap fade-up d2">
+      <img src="images/htop_framed.png" alt="Termux htop screenshot">
+    </div>
+  </div>
+</section>
+
+<div class="info-band">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">🖥️</div>
+      <div class="info-title">¿Qué es Termux?</div>
+      <p class="info-text">Un emulador de terminal para Android con un entorno Linux completo. No necesitas root ni configuración especial.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🛡️</div>
+      <div class="info-title">¿Para qué sirve?</div>
+      <p class="info-text">Permite que tu smartphone se comporte como una terminal Linux real. Útil para desarrollo, scripting y hacking ético.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🔧</div>
+      <div class="info-title">Tool-X</div>
+      <p class="info-text">Script con más de 370 herramientas de hacking ético. Convierte tu smartphone en una multiherramienta profesional.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📦</div>
+      <div class="info-title">Gestor APT</div>
+      <p class="info-text">Instala paquetes igual que en Debian/Ubuntu. Python, git, nmap, curl y cientos de paquetes disponibles.</p>
+    </div>
+  </div>
+</div>
+
+<div class="commands-section">
+  <div class="section-label">// Comandos</div>
+  <h2 class="section-title">Comandos esenciales</h2>
+  <p class="section-sub">Los comandos más útiles para empezar con Termux desde cero.</p>
+
+  <div class="cmd-grid">
+    <div class="cmd-block">
+      <div class="cmd-header"><span class="cmd-label">SETUP INICIAL</span></div>
+      <div class="cmd-body">
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> update</span></div>
+        <div class="cmd-comment">// Actualizar lista de paquetes</div>
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> upgrade</span></div>
+        <div class="cmd-comment">// Actualizar paquetes instalados</div>
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> install git</span></div>
+        <div class="cmd-comment">// Instalar git</div>
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> install python</span></div>
+        <div class="cmd-comment">// Instalar Python</div>
+      </div>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header"><span class="cmd-label">ARCHIVOS</span></div>
+      <div class="cmd-body">
+        <div class="cmd"><span class="p">$</span><span class="c">ls</span><span class="arg"> -la</span></div>
+        <div class="cmd-comment">// Listar archivos con detalles</div>
+        <div class="cmd"><span class="p">$</span><span class="c">mkdir</span><span class="arg"> carpeta</span></div>
+        <div class="cmd-comment">// Crear directorio</div>
+        <div class="cmd"><span class="p">$</span><span class="c">cd</span><span class="arg"> ruta/</span></div>
+        <div class="cmd-comment">// Cambiar directorio</div>
+        <div class="cmd"><span class="p">$</span><span class="c">rm</span><span class="arg"> -rf archivo</span></div>
+        <div class="cmd-comment">// Eliminar archivo/carpeta</div>
+      </div>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header"><span class="cmd-label">TOOL-X</span></div>
+      <div class="cmd-body">
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> install git</span></div>
+        <div class="cmd"><span class="p">$</span><span class="c">git clone</span><span class="arg"> https://github.com/Rajkumrdusad/Tool-X.git</span></div>
+        <div class="cmd"><span class="p">$</span><span class="c">cd</span><span class="arg"> Tool-X</span></div>
+        <div class="cmd"><span class="p">$</span><span class="c">bash</span><span class="arg"> tool-x.sh</span></div>
+        <div class="cmd-comment">// 370+ herramientas disponibles</div>
+      </div>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-header"><span class="cmd-label">RED</span></div>
+      <div class="cmd-body">
+        <div class="cmd"><span class="p">$</span><span class="c">pkg</span><span class="arg"> install nmap</span></div>
+        <div class="cmd-comment">// Instalar escáner de red</div>
+        <div class="cmd"><span class="p">$</span><span class="c">nmap</span><span class="arg"> -sV 192.168.1.1</span></div>
+        <div class="cmd-comment">// Escanear host</div>
+        <div class="cmd"><span class="p">$</span><span class="c">curl</span><span class="arg"> -I https://ejemplo.com</span></div>
+        <div class="cmd-comment">// Ver headers HTTP</div>
+        <div class="cmd"><span class="p">$</span><span class="c">ping</span><span class="arg"> google.com</span></div>
+        <div class="cmd-comment">// Verificar conectividad</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="gallery-section">
+  <div class="gallery-inner">
+    <div class="section-label">// Galería</div>
+    <h2 class="section-title">Screenshots</h2>
+    <p class="section-sub">Capturas de Termux en acción con diferentes herramientas.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/descarga11.png" alt=""></div>
+      <div class="gallery-item"><img src="images/68747470733a2f2f692e696d6775722e636f6d2f706c70336c4a752e6a7067.jpg" alt=""></div>
+      <div class="gallery-item"><img src="images/Screenshot_2019-12-01-12-10-02-1.png" alt=""></div>
+      <div class="gallery-item"><img src="images/descarga2.png" alt=""></div>
+      <div class="gallery-item"><img src="images/98481521-0a7c8880-2225-11eb-9961-a05fdf510684.png" alt=""></div>
+      <div class="gallery-item"><img src="images/descarga3.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="download-band">
+  <h2>¿Listo para empezar?</h2>
+  <p>Descarga Termux gratis desde Google Play y empieza a explorar.</p>
+  <a href="https://play.google.com/store/apps/details?id=com.termux" target="_blank" class="btn-primary">↓ Descargar en Google Play</a>
+</section>
+
+<footer>
+  <div class="footer-logo">DUCK_DUCK</div>
+  <div class="footer-copy">© 2024 DuckDuck · Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>

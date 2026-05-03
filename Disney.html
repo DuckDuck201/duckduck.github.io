@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <title>Disney+ · DuckDuck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#00ff88;--green-dim:#00ff8844;--cyan:#00d4ff;--blue:#3b82f6;--blue-dim:rgba(59,130,246,0.15);--bg:#060810;--bg2:#0c1020;--bg3:#0a0f1e;--text:#e2e8f0;--muted:#64748b;--card:#0f172a;--border:#1e293b;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(6,8,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--green);text-decoration:none;}
+    .nav-logo span{color:var(--text);}
+    .nav-links{display:flex;gap:0.5rem;list-style:none;}
+    .nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted);text-decoration:none;padding:0.5rem 1rem;border-radius:4px;border:1px solid transparent;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em;}
+    .nav-links a:hover,.nav-links a.active{color:var(--green);border-color:var(--green-dim);background:rgba(0,255,136,0.05);}
+
+    /* HERO */
+    .page-hero{
+      padding:9rem 3rem 5rem;position:relative;border-bottom:1px solid var(--border);overflow:hidden;
+      background:linear-gradient(180deg,#060a18 0%,var(--bg) 100%);
+    }
+    .hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(59,130,246,0.12) 0%,transparent 70%);pointer-events:none;}
+    .hero-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,0.3) 0%,transparent 100%),radial-gradient(1px 1px at 80% 20%,rgba(255,255,255,0.25) 0%,transparent 100%),radial-gradient(1px 1px at 50% 70%,rgba(255,255,255,0.2) 0%,transparent 100%),radial-gradient(1px 1px at 35% 85%,rgba(255,255,255,0.15) 0%,transparent 100%),radial-gradient(1px 1px at 65% 45%,rgba(255,255,255,0.2) 0%,transparent 100%),radial-gradient(1px 1px at 10% 60%,rgba(255,255,255,0.15) 0%,transparent 100%),radial-gradient(1px 1px at 90% 75%,rgba(255,255,255,0.2) 0%,transparent 100%);}
+    .hero-inner{position:relative;max-width:1200px;margin:0 auto;text-align:center;}
+    .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:0.08em;}
+    .breadcrumb a{color:var(--muted);text-decoration:none;}
+    .breadcrumb span{color:var(--blue);}
+
+    .disney-logo{font-size:1rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.2em;color:var(--blue);margin-bottom:1rem;display:block;}
+    .page-hero h1{font-size:clamp(3rem,6vw,5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:1.2rem;}
+    .page-hero h1 .accent{color:var(--blue);}
+    .page-hero p{font-size:1rem;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto 2rem;}
+
+    /* NOTICE */
+    .notice{display:inline-flex;align-items:flex-start;gap:0.7rem;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:0.9rem 1.2rem;max-width:540px;margin:0 auto 2.5rem;text-align:left;}
+    .notice-icon{font-size:0.9rem;flex-shrink:0;margin-top:0.05rem;}
+    .notice-text{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#fbbf24;line-height:1.6;}
+
+    /* ACCOUNTS GRID */
+    .accounts-section{padding:5rem 3rem;max-width:1200px;margin:0 auto;}
+    .section-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.8rem;}
+    .section-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+    .section-sub{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:3rem;max-width:480px;}
+
+    .accounts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem;}
+    .account-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.3s;position:relative;}
+    .account-card:hover{border-color:rgba(59,130,246,0.4);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+    .account-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity 0.3s;}
+    .account-card:hover::before{opacity:1;}
+    .account-top{padding:1.5rem;text-align:center;}
+    .account-img{width:100%;height:90px;object-fit:contain;filter:brightness(0.9);margin-bottom:0.8rem;}
+    .account-num{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;}
+    .account-title{font-size:0.95rem;font-weight:700;}
+    .account-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+    .account-status{display:flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--green);}
+    .account-status::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+    .account-btn{background:var(--blue);color:#fff;font-weight:700;font-size:0.78rem;padding:0.45rem 1rem;border-radius:5px;text-decoration:none;transition:all 0.2s;font-family:'Syne',sans-serif;}
+    .account-btn:hover{background:#60a5fa;}
+
+    /* WHAT IS SECTION */
+    .info-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border);}
+    .info-inner{max-width:1200px;margin:0 auto;}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .split-img{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+    .split-img img{width:100%;display:block;filter:brightness(0.85) saturate(0.9);}
+    .info-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;}
+    .info-text{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1rem;}
+
+    /* TIPS */
+    .tips-section{padding:5rem 3rem;border-top:1px solid var(--border);}
+    .tips-inner{max-width:1200px;margin:0 auto;}
+    .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:3rem;}
+    .tip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;}
+    .tip-num{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue);margin-bottom:0.6rem;letter-spacing:0.05em;}
+    .tip-title{font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;}
+    .tip-text{font-size:0.84rem;color:var(--muted);line-height:1.6;}
+
+    footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+    .footer-logo{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--green);}
+    .footer-copy{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+
+    .fade-up{opacity:0;transform:translateY(24px);animation:fu 0.7s ease forwards;}
+    @keyframes fu{to{opacity:1;transform:translateY(0)}}
+    .d1{animation-delay:0.1s}.d2{animation-delay:0.22s}.d3{animation-delay:0.34s}.d4{animation-delay:0.46s}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem;}
+      .page-hero{padding:8rem 1.5rem 4rem;}
+      .accounts-section,.info-section,.tips-section{padding:4rem 1.5rem;}
+      .split{grid-template-columns:1fr;gap:2.5rem;}
+      footer{padding:2rem 1.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="Home.html">DUCK<span>_DUCK</span></a>
+  <ul class="nav-links">
+    <li><a href="Termux.html">Termux</a></li>
+    <li><a href="Mods.html">Mods</a></li>
+    <li><a href="Disney.html" class="active">Disney+</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-stars"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb fade-up"><a href="Home.html">Home</a> / <span>Disney+</span></div>
+    <span class="disney-logo fade-up d1">✦ DISNEY PLUS ✦</span>
+    <h1 class="fade-up d2">Cuentas<br><span class="accent">compartidas</span></h1>
+    <p class="fade-up d3">Accede al catálogo completo de Disney, Marvel, Pixar y Star Wars sin pagar. Cuentas gratuitas de uso compartido.</p>
+    <div class="notice fade-up d4">
+      <span class="notice-icon">⚠️</span>
+      <span class="notice-text">Estas cuentas son de uso compartido y gratuitas. DuckDuck no se responsabiliza de alteraciones o uso que terceros den a las cuentas.</span>
+    </div>
+  </div>
+</section>
+
+<section class="accounts-section">
+  <div class="section-label">// Cuentas disponibles</div>
+  <h2 class="section-title">Elige una cuenta</h2>
+  <p class="section-sub">Haz clic en "Ver" para acceder a los datos de cada cuenta compartida.</p>
+
+  <div class="accounts-grid">
+    <div class="account-card">
+      <div class="account-top">
+        <img src="images/descarga31.png" class="account-img" alt="Disney+">
+        <div class="account-num">// CUENTA 01</div>
+        <div class="account-title">Disney+ Shared</div>
+      </div>
+      <div class="account-footer">
+        <span class="account-status">Activa</span>
+        <a href="images/404.png" target="_blank" class="account-btn">Ver →</a>
+      </div>
+    </div>
+    <div class="account-card">
+      <div class="account-top">
+        <img src="images/descarga31.png" class="account-img" alt="Disney+">
+        <div class="account-num">// CUENTA 02</div>
+        <div class="account-title">Disney+ Shared</div>
+      </div>
+      <div class="account-footer">
+        <span class="account-status">Activa</span>
+        <a href="images/404.png" target="_blank" class="account-btn">Ver →</a>
+      </div>
+    </div>
+    <div class="account-card">
+      <div class="account-top">
+        <img src="images/descarga31.png" class="account-img" alt="Disney+">
+        <div class="account-num">// CUENTA 03</div>
+        <div class="account-title">Disney+ Shared</div>
+      </div>
+      <div class="account-footer">
+        <span class="account-status">Activa</span>
+        <a href="images/404.png" target="_blank" class="account-btn">Ver →</a>
+      </div>
+    </div>
+    <div class="account-card">
+      <div class="account-top">
+        <img src="images/descarga31.png" class="account-img" alt="Disney+">
+        <div class="account-num">// CUENTA 04</div>
+        <div class="account-title">Disney+ Shared</div>
+      </div>
+      <div class="account-footer">
+        <span class="account-status">Activa</span>
+        <a href="images/404.png" target="_blank" class="account-btn">Ver →</a>
+      </div>
+    </div>
+    <div class="account-card">
+      <div class="account-top">
+        <img src="images/descarga31.png" class="account-img" alt="Disney+">
+        <div class="account-num">// CUENTA 05</div>
+        <div class="account-title">Disney+ Shared</div>
+      </div>
+      <div class="account-footer">
+        <span class="account-status">Activa</span>
+        <a href="images/404.png" target="_blank" class="account-btn">Ver →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-inner">
+    <div class="split">
+      <div>
+        <div class="section-label">// Qué es</div>
+        <div class="info-title">¿Qué es Disney+?</div>
+        <p class="info-text">Disney+ es el servicio de streaming de The Walt Disney Company. Incluye el catálogo completo de Disney, Pixar, Marvel, Star Wars y National Geographic.</p>
+        <p class="info-text">Las cuentas que compartimos son de uso libre. Solo recuerda no cambiar contraseñas ni datos de la cuenta para que todos puedan seguir usándola.</p>
+      </div>
+      <div class="split-img">
+        <img src="images/descarga6.jpg" alt="Disney+">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tips-section">
+  <div class="tips-inner">
+    <div class="section-label">// Consejos</div>
+    <h2 class="section-title">Cómo usarlas bien</h2>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-num">01 //</div>
+        <div class="tip-title">No cambies la contraseña</div>
+        <p class="tip-text">Las cuentas son compartidas. Si cambias la contraseña, los demás usuarios no podrán acceder.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">02 //</div>
+        <div class="tip-title">Usa tu propio perfil</div>
+        <p class="tip-text">Si la cuenta tiene varios perfiles disponibles, crea uno propio o usa uno vacío para no interferir.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-num">03 //</div>
+        <div class="tip-title">Reporta si no funciona</div>
+        <p class="tip-text">Si una cuenta ya no sirve, visita el blog para ver si hay actualizaciones con nuevas cuentas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DUCK_DUCK</div>
+  <div class="footer-copy">© 2024 DuckDuck · Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>
